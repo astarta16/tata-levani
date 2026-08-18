@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f3ee" />
+    <meta name="description" content="თათა და ლევანი — საქორწილო მოსაწვევი" />
+    <title>თათა და ლევანი — Wedding Invitation</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="botanical-bg" aria-hidden="true">
+      <svg class="botanical botanical-a" viewBox="0 0 220 420" fill="none">
+        <path
+          d="M115 410C118 310 104 222 83 135C70 83 56 43 41 14"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+        <path
+          d="M83 136C58 122 39 103 29 79"
+          stroke="currentColor"
+          stroke-width="1.4"
+          stroke-linecap="round"
+        />
+        <path
+          d="M79 119C101 102 114 82 119 59"
+          stroke="currentColor"
+          stroke-width="1.4"
+          stroke-linecap="round"
+        />
+        <path
+          d="M97 201C72 189 56 171 46 147"
+          stroke="currentColor"
+          stroke-width="1.4"
+          stroke-linecap="round"
+        />
+        <path
+          d="M103 232C129 213 143 190 148 165"
+          stroke="currentColor"
+          stroke-width="1.4"
+          stroke-linecap="round"
+        />
+        <ellipse
+          cx="31"
+          cy="78"
+          rx="8"
+          ry="19"
+          transform="rotate(-35 31 78)"
+          fill="currentColor"
+          fill-opacity=".18"
+        />
+        <ellipse
+          cx="120"
+          cy="58"
+          rx="8"
+          ry="19"
+          transform="rotate(28 120 58)"
+          fill="currentColor"
+          fill-opacity=".16"
+        />
+        <ellipse
+          cx="47"
+          cy="147"
+          rx="8"
+          ry="19"
+          transform="rotate(-35 47 147)"
+          fill="currentColor"
+          fill-opacity=".16"
+        />
+        <ellipse
+          cx="148"
+          cy="165"
+          rx="8"
+          ry="19"
+          transform="rotate(30 148 165)"
+          fill="currentColor"
+          fill-opacity=".14"
+        />
+      </svg>
+      <svg class="botanical botanical-b" viewBox="0 0 220 420" fill="none">
+        <path
+          d="M115 410C118 310 104 222 83 135C70 83 56 43 41 14"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+        <path
+          d="M83 136C58 122 39 103 29 79"
+          stroke="currentColor"
+          stroke-width="1.4"
+          stroke-linecap="round"
+        />
+        <path
+          d="M79 119C101 102 114 82 119 59"
+          stroke="currentColor"
+          stroke-width="1.4"
+          stroke-linecap="round"
+        />
+        <path
+          d="M97 201C72 189 56 171 46 147"
+          stroke="currentColor"
+          stroke-width="1.4"
+          stroke-linecap="round"
+        />
+        <path
+          d="M103 232C129 213 143 190 148 165"
+          stroke="currentColor"
+          stroke-width="1.4"
+          stroke-linecap="round"
+        />
+        <ellipse
+          cx="31"
+          cy="78"
+          rx="8"
+          ry="19"
+          transform="rotate(-35 31 78)"
+          fill="currentColor"
+          fill-opacity=".18"
+        />
+        <ellipse
+          cx="120"
+          cy="58"
+          rx="8"
+          ry="19"
+          transform="rotate(28 120 58)"
+          fill="currentColor"
+          fill-opacity=".16"
+        />
+        <ellipse
+          cx="47"
+          cy="147"
+          rx="8"
+          ry="19"
+          transform="rotate(-35 47 147)"
+          fill="currentColor"
+          fill-opacity=".16"
+        />
+        <ellipse
+          cx="148"
+          cy="165"
+          rx="8"
+          ry="19"
+          transform="rotate(30 148 165)"
+          fill="currentColor"
+          fill-opacity=".14"
+        />
+      </svg>
+    </div>
+
+    <section
+      class="envelope-screen"
+      id="envelopeScreen"
+      aria-label="Opening invitation"
+    >
+      <button
+        class="envelope-button"
+        id="envelopeButton"
+        type="button"
+        aria-label="Open invitation"
+      >
+        <div class="sealed-envelope" id="sealedEnvelope">
+          <div class="sealed-envelope-shadow"></div>
+
+          <div class="sealed-envelope-body">
+            <div class="sealed-envelope-flap"></div>
+
+            <div class="wax-seal" aria-hidden="true">
+              <div class="wax-seal-ring"></div>
+            </div>
+          </div>
+        </div>
+      </button>
+    </section>
+
+    <button
+      class="music-toggle"
+      id="musicToggle"
+      type="button"
+      aria-label="მუსიკის მართვა"
+    >
+      <span class="music-wave"></span>
+      <span class="music-text">Music</span>
+    </button>
+
+    <audio id="weddingMusic" loop preload="none">
+      <source src="./music/music.mp3" type="audio/mpeg" />
+    </audio>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <button
+        type="button"
+        class="lightbox-close"
+        id="lightboxClose"
+        aria-label="დახურვა"
+      >
+        ×
+      </button>
+      <img id="lightboxImage" alt="Wedding photo preview" />
+    </div>
+
+    <main id="mainContent" class="main-content">
+      <section class="hero">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+          <p class="hero-kicker">13 ოქტომბერი, 2026</p>
+          <h2 class="hero-title">
+            <span>თათა</span>
+            <span>ლევანი</span>
+          </h2>
+          <p class="hero-copy">
+            სიყვარულით გეპატიჟებით, რომ ეს განსაკუთრებული დღე თქვენთან ერთად
+            ავღნიშნოთ.
+          </p>
+          <a href="#details" class="hero-link">მოსაწვევის ნახვა</a>
+        </div>
+
+        <div class="hero-scroll">
+          <span></span>
+        </div>
+      </section>
+
+      <section class="story reveal" id="details">
+        <div class="story-shell">
+          <p class="section-label">ჩვენი დღე</p>
+          <h3>სიყვარულით გეპატიჟებით</h3>
+          <p>ჩვენს ცხოვრებაში იწყება ახალი, ყველაზე ლამაზი თავი.</p>
+        </div>
+      </section>
+
+      <section class="featured reveal">
+        <div class="featured-image frame soft-float">
+          <img id="featuredPhoto" alt="თათა და ლევანი" />
+        </div>
+        <div class="featured-text">
+          <blockquote>
+            არის დღეები, რომლებიც უბრალოდ თარიღები არ არის
+          </blockquote>
+        </div>
+      </section>
+
+      <section class="schedule-section reveal">
+        <div class="section-head centered">
+          <p class="section-label">13 ოქტომბერი</p>
+          <h3>დღის განრიგი</h3>
+        </div>
+
+        <div class="schedule-list">
+          <article class="schedule-event">
+            <div class="schedule-time-wrap">
+              <span class="schedule-time">14:45</span>
+            </div>
+
+            <div class="schedule-marker">
+              <span></span>
+            </div>
+
+            <div class="schedule-content">
+              <p class="schedule-type">ჯვრისწერა</p>
+              <h4>მახათას ეკლესია</h4>
+              <p>ჩვენი დღის სულიერი და ყველაზე მშვიდი დასაწყისი.</p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=%E1%83%9B%E1%83%90%E1%83%AE%E1%83%90%E1%83%97%E1%83%90%E1%83%A1+%E1%83%94%E1%83%99%E1%83%9A%E1%83%94%E1%83%A1%E1%83%98%E1%83%90"
+                target="_blank"
+                rel="noopener"
+              >
+                რუკაზე ნახვა ↗
+              </a>
+            </div>
+          </article>
+
+          <article class="schedule-event">
+            <div class="schedule-time-wrap">
+              <span class="schedule-time">17:00</span>
+            </div>
+
+            <div class="schedule-marker">
+              <span></span>
+            </div>
+
+            <div class="schedule-content">
+              <p class="schedule-type">WELCOME</p>
+              <h4>რესტორანი ლისი</h4>
+              <p>სტუმრების მიღება და თბილი შეხვედრა.</p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=%E1%83%A0%E1%83%94%E1%83%A1%E1%83%A2%E1%83%9D%E1%83%A0%E1%83%90%E1%83%9C%E1%83%98+%E1%83%9A%E1%83%98%E1%83%A1%E1%83%98"
+                target="_blank"
+                rel="noopener"
+              >
+                რუკაზე ნახვა ↗
+              </a>
+            </div>
+          </article>
+
+          <article class="schedule-event">
+            <div class="schedule-time-wrap">
+              <span class="schedule-time">17:30</span>
+            </div>
+
+            <div class="schedule-marker">
+              <span></span>
+            </div>
+
+            <div class="schedule-content">
+              <p class="schedule-type">ცერემონია</p>
+              <h4>რესტორანი ლისი</h4>
+              <p>სიყვარულის, ემოციების და ზეიმის გაგრძელება.</p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=%E1%83%A0%E1%83%94%E1%83%A1%E1%83%A2%E1%83%9D%E1%83%A0%E1%83%90%E1%83%9C%E1%83%98+%E1%83%9A%E1%83%98%E1%83%A1%E1%83%98"
+                target="_blank"
+                rel="noopener"
+              >
+                რუკაზე ნახვა ↗
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="gallery-section reveal">
+        <div class="gallery-grid">
+          <div class="gallery-card tall" data-open="1">
+            <img id="gallery1" alt="Photo 1" />
+          </div>
+          <div class="gallery-card" data-open="2">
+            <img id="gallery2" alt="Photo 2" />
+          </div>
+          <div class="gallery-card" data-open="3">
+            <img id="gallery3" alt="Photo 3" />
+          </div>
+          <div class="gallery-card wide" data-open="4">
+            <img id="gallery4" alt="Photo 4" />
+          </div>
+        </div>
+      </section>
+
+      <section class="countdown-section reveal">
+        <div class="section-head centered">
+          <p class="section-label">ჩვენს დღემდე დარჩა...</p>
+        </div>
+
+        <div class="countdown-line">
+          <div class="countdown-unit">
+            <strong id="days">00</strong>
+            <span>დღე</span>
+          </div>
+          <div class="countdown-separator"></div>
+          <div class="countdown-unit">
+            <strong id="hours">00</strong>
+            <span>საათი</span>
+          </div>
+          <div class="countdown-separator"></div>
+          <div class="countdown-unit">
+            <strong id="minutes">00</strong>
+            <span>წუთი</span>
+          </div>
+          <div class="countdown-separator"></div>
+          <div class="countdown-unit">
+            <strong id="seconds">00</strong>
+            <span>წამი</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="memory-section reveal">
+        <div class="section-head centered">
+          <p class="section-label">ჩვენი ისტორია</p>
+        </div>
+
+        <div class="memory-strip">
+          <div class="memory-photo" data-open="5">
+            <img id="memory1" alt="Memory 1" />
+          </div>
+          <div class="memory-photo" data-open="6">
+            <img id="memory2" alt="Memory 2" />
+          </div>
+          <div class="memory-photo" data-open="7">
+            <img id="memory3" alt="Memory 3" />
+          </div>
+          <div class="memory-photo" data-open="8">
+            <img id="memory4" alt="Memory 4" />
+          </div>
+        </div>
+      </section>
+
+      <!-- <section class="closing reveal">
+        <div class="closing-bg" id="closingBg"></div>
+        <div class="closing-overlay"></div>
+
+          <p class="section-label light">SAVE THE DATE</p>
+          <h3>გელოდებით</h3>
+          <p>თქვენთან ერთად ეს დღე კიდევ უფრო ლამაზი და დაუვიწყარი იქნება.</p>
+          <div class="closing-names">
+            <span>თათა</span>
+            <span>ლევანი</span>
+          </div>
+          <small>13 ოქტომბერი, 2026</small>
+        </div>
+      </section> -->
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
