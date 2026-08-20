@@ -1,5 +1,5 @@
 const photoFiles = [
-  "images/766598454_1558072726103622_4666362836797968435_n.jpg",
+  "images/763463276_1861455551833447_827914969421992759_n.jpg",
 
   "images/763463276_1861455551833447_827914969421992759_n.jpg",
 
@@ -18,6 +18,8 @@ const photoFiles = [
   "images/769374893_1433851608647955_5153890521024267455_n.jpg",
 
   "images/771494221_1521082069793243_1429342477924352315_n.jpg",
+
+  "images/778586199_1811822160051137_9006064673975768616_n.jpg",
 ];
 
 const weddingDate = new Date("2026-10-13T14:45:00+04:00");
@@ -60,7 +62,29 @@ const previewMap = {
   8: photoFiles[0],
 };
 
+const petalsContainer = document.getElementById("petals");
+if (petalsContainer) {
+  const PETAL_COUNT = 14;
+  for (let i = 0; i < PETAL_COUNT; i++) {
+    const petal = document.createElement("span");
+    petal.className = "petal";
+    const left = Math.random() * 100;
+    const size = 8 + Math.random() * 10;
+    const duration = 9 + Math.random() * 8;
+    const delay = Math.random() * 14;
+    const drift = (Math.random() - 0.5) * 160;
+    petal.style.left = `${left}vw`;
+    petal.style.width = `${size}px`;
+    petal.style.height = `${size}px`;
+    petal.style.animationDuration = `${duration}s, ${duration}s`;
+    petal.style.animationDelay = `${delay}s, ${delay}s`;
+    petal.style.setProperty("--petal-drift", `${drift}px`);
+    petalsContainer.appendChild(petal);
+  }
+}
+
 const envelopeScreen = document.getElementById("envelopeScreen");
+const heroContent = document.getElementById("heroContent");
 const envelopeButton = document.getElementById("envelopeButton");
 const music = document.getElementById("weddingMusic");
 const musicToggle = document.getElementById("musicToggle");
@@ -89,6 +113,7 @@ envelopeButton.addEventListener("click", async () => {
 
   setTimeout(() => {
     envelopeScreen.classList.add("hidden");
+    if (heroContent) heroContent.classList.add("hero-in");
   }, 760);
 
   startMusic();
@@ -133,15 +158,24 @@ const hoursEl = document.getElementById("hours");
 const minutesEl = document.getElementById("minutes");
 const secondsEl = document.getElementById("seconds");
 
+function setCountdownValue(el, value) {
+  const next = pad(value);
+  if (el.textContent === next) return;
+  el.textContent = next;
+  el.classList.remove("pulse");
+  void el.offsetWidth;
+  el.classList.add("pulse");
+}
+
 function updateCountdown() {
   const now = new Date();
   const distance = weddingDate.getTime() - now.getTime();
 
   if (distance <= 0) {
-    daysEl.textContent = "00";
-    hoursEl.textContent = "00";
-    minutesEl.textContent = "00";
-    secondsEl.textContent = "00";
+    setCountdownValue(daysEl, 0);
+    setCountdownValue(hoursEl, 0);
+    setCountdownValue(minutesEl, 0);
+    setCountdownValue(secondsEl, 0);
     return;
   }
 
@@ -150,10 +184,10 @@ function updateCountdown() {
   const minutes = Math.floor((distance / (1000 * 60)) % 60);
   const seconds = Math.floor((distance / 1000) % 60);
 
-  daysEl.textContent = pad(days);
-  hoursEl.textContent = pad(hours);
-  minutesEl.textContent = pad(minutes);
-  secondsEl.textContent = pad(seconds);
+  setCountdownValue(daysEl, days);
+  setCountdownValue(hoursEl, hours);
+  setCountdownValue(minutesEl, minutes);
+  setCountdownValue(secondsEl, seconds);
 }
 
 updateCountdown();

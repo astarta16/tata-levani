@@ -1211,3 +1211,142 @@ button {
     font-size: 1.02rem;
   }
 }
+
+/* --- Falling petals --- */
+.petals {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  overflow: hidden;
+}
+.petal {
+  position: absolute;
+  top: -5vh;
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle at 30% 30%, #f3d9c6, var(--caramel));
+  border-radius: 60% 0 60% 0;
+  opacity: 0;
+  animation: petalFall linear infinite, petalFade linear infinite;
+  will-change: transform, opacity;
+}
+@keyframes petalFall {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate(var(--petal-drift, 40px), 108vh) rotate(340deg);
+  }
+}
+@keyframes petalFade {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.75;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* --- Hero staged entrance --- */
+.hero-stagger {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 1s ease, transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hero-content.hero-in .hero-stagger {
+  opacity: 1;
+  transform: translateY(0);
+}
+.hero-content.hero-in .hero-kicker.hero-stagger {
+  transition-delay: 0.15s;
+}
+.hero-content.hero-in .hero-title .hero-stagger:nth-child(1) {
+  transition-delay: 0.32s;
+}
+.hero-content.hero-in .hero-title .hero-stagger:nth-child(2) {
+  transition-delay: 0.46s;
+}
+.hero-content.hero-in .hero-copy.hero-stagger {
+  transition-delay: 0.62s;
+}
+.hero-content.hero-in .hero-link.hero-stagger {
+  transition-delay: 0.78s;
+}
+
+/* --- Gallery / memory hover lift --- */
+.gallery-card,
+.memory-photo {
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.45s ease;
+}
+.gallery-card:hover,
+.memory-photo:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 48px rgba(72, 48, 34, 0.2);
+}
+.gallery-card:hover img,
+.memory-photo:hover img {
+  filter: brightness(1.05) saturate(1.04);
+}
+
+/* --- Lightbox pop-in --- */
+.lightbox img {
+  transform: scale(0.94);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
+}
+.lightbox.open img {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* --- Countdown digit pulse --- */
+.countdown-unit strong {
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+.countdown-unit strong.pulse {
+  animation: countdownPulse 0.45s ease;
+}
+@keyframes countdownPulse {
+  0% {
+    transform: scale(1);
+    color: var(--mocha);
+  }
+  40% {
+    transform: scale(1.14);
+    color: var(--caramel);
+  }
+  100% {
+    transform: scale(1);
+    color: var(--mocha);
+  }
+}
+
+/* --- Schedule marker glow pulse --- */
+.schedule-marker span {
+  animation: markerGlow 2.6s ease-in-out infinite;
+}
+@keyframes markerGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 6px rgba(197, 156, 103, 0.1),
+      0 0 16px rgba(197, 156, 103, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(197, 156, 103, 0.16),
+      0 0 22px rgba(197, 156, 103, 0.32);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petals {
+    display: none;
+  }
+}
